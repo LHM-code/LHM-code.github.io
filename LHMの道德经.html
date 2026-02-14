@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>道德经智慧烟花</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c1a2d 0%, #1a3a5f 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            position: relative;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0c8ff;
+            font-style: italic;
+        }
+        
+        .dao-content {
+            width: 100%;
+            min-height: 300px;
+            background: rgba(10, 25, 47, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dao-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+        }
+        
+        .quote-display {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            min-height: 200px;
+            transition: all 0.5s ease;
+        }
+        
+        .quote {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            width: calc(50% - 20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+            border-left: 4px solid #ff9966;
+            transition: transform 0.3s ease;
+        }
+        
+        .quote:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .quote-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            color: #f8f8f8;
+        }
+        
+        .quote-chapter {
+            font-size: 1rem;
+            color: #a0c8ff;
+            text-align: right;
+            font-style: italic;
+        }
+        
+        .input-section {
+            background: rgba(10, 25, 47, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 2s ease-out;
+            display: none;
+        }
+        
+        .input-section.show {
+            display: block;
+            animation: slideUp 1s ease-out;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #ffcc66;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        input {
+            width: 100%;
+            max-width: 400px;
+            padding: 18px 25px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #ff9966;
+            box-shadow: 0 0 20px rgba(255, 153, 102, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .btn {
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 94, 98, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .firework-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .name-display {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            font-weight: bold;
+            color: transparent;
+            z-index: 100;
+            pointer-events: none;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+        
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+        
+        .reset-btn {
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #a0c8ff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .reset-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #a0c8ff;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #5a7ba6;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #ff9966, 0 0 30px #ff5e62;
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #ffcc66, 0 0 40px #ff9966;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .quote {
+                width: 100%;
+            }
+            
+            .quote-text {
+                font-size: 1.1rem;
+            }
+            
+            .name-display {
+                font-size: 2.5rem;
+            }
+            
+            .dao-content, .input-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="firework-container" id="fireworkContainer"></div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-yin-yang"></i> 道德经智慧</h1>
+            <p class="subtitle">道可道，非常道；名可名，非常名</p>
+        </header>
+        
+        <section class="dao-content">
+            <div class="quote-display" id="quoteDisplay">
+                <!-- 道德经句子将在这里显示 -->
+            </div>
+        </section>
+        
+        <section class="input-section" id="inputSection">
+            <h2><i class="fas fa-user-circle"></i> 请输入您的名字</h2>
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="输入您的名字..." autocomplete="off">
+                <button class="btn" id="fireworkBtn">
+                    <i class="fas fa-fire"></i> 绽放烟花
+                </button>
+            </div>
+        </section>
+        
+        <div class="instructions">
+            <p>网站将随机展示道德经经典句子，然后邀请您输入名字，生成专属彩色烟花效果</p>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="resetBtn">
+                <i class="fas fa-redo"></i> 重新开始
+            </button>
+        </div>
+        
+        <footer>
+            <p>道德经智慧烟花 | 基于《道德经》经典文本 | 设计灵感源于道家哲学</p>
+        </footer>
+    </div>
+    
+    <div class="name-display" id="nameDisplay"></div>
+
+    <script>
+        // 道德经句子库
+        const daoQuotes = [
+            {text: "道可道，非常道；名可名，非常名。", chapter: "第一章"},
+            {text: "天下皆知美之为美，斯恶已；皆知善之为善，斯不善已。", chapter: "第二章"},
+            {text: "上善若水，水善利万物而不争。", chapter: "第八章"},
+            {text: "持而盈之，不如其已。揣而锐之，不可长保。", chapter: "第九章"},
+            {text: "五色令人目盲，五音令人耳聋，五味令人口爽。", chapter: "第十二章"},
+            {text: "曲则全，枉则直，洼则盈，敝则新，少则得，多则惑。", chapter: "第二十二章"},
+            {text: "人法地，地法天，天法道，道法自然。", chapter: "第二十五章"},
+            {text: "知人者智，自知者明。胜人者有力，自胜者强。", chapter: "第三十三章"},
+            {text: "道生一，一生二，二生三，三生万物。", chapter: "第四十二章"},
+            {text: "祸兮福之所倚，福兮祸之所伏。", chapter: "第五十八章"},
+            {text: "合抱之木，生于毫末；九层之台，起于累土；千里之行，始于足下。", chapter: "第六十四章"},
+            {text: "天网恢恢，疏而不失。", chapter: "第七十三章"},
+            {text: "天下莫柔弱于水，而攻坚强者莫之能胜。", chapter: "第七十八章"},
+            {text: "信言不美，美言不信。善者不辩，辩者不善。知者不博，博者不知。", chapter: "第八十一章"}
+        ];
+        
+        // DOM元素
+        const quoteDisplay = document.getElementById('quoteDisplay');
+        const inputSection = document.getElementById('inputSection');
+        const nameInput = document.getElementById('nameInput');
+        const fireworkBtn = document.getElementById('fireworkBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const fireworkContainer = document.getElementById('fireworkContainer');
+        const nameDisplay = document.getElementById('nameDisplay');
+        
+        // 烟花粒子类
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 6 - 3;
+                this.speedY = Math.random() * 6 - 3;
+                this.life = 100;
+                this.decay = Math.random() * 0.05 + 0.02;
+                this.gravity = 0.05;
+            }
+            
+            update() {
+                this.speedY += this.gravity;
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life -= this.decay * 10;
+                this.radius *= 0.98;
+            }
+            
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = this.life / 100;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+            
+            isAlive() {
+                return this.life > 0 && this.radius > 0.1;
+            }
+        }
+        
+        // 烟花类
+        class Firework {
+            constructor(x, y, color, name) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.name = name;
+                this.particles = [];
+                this.exploded = false;
+                this.radius = 0;
+                this.maxRadius = Math.random() * 50 + 30;
+                this.speed = Math.random() * 5 + 5;
+                this.nameParticles = [];
+                
+                // 创建爆炸粒子
+                for (let i = 0; i < 100; i++) {
+                    this.particles.push(new Particle(x, y, color));
+                }
+                
+                // 为名字创建特殊粒子
+                if (name) {
+                    const nameChars = name.split('');
+                    const angleStep = (Math.PI * 2) / nameChars.length;
+                    
+                    nameChars.forEach((char, index) => {
+                        const angle = angleStep * index;
+                        const nameParticle = {
+                            x: x,
+                            y: y,
+                            char: char,
+                            color: this.getRandomColor(),
+                            speedX: Math.cos(angle) * 3,
+                            speedY: Math.sin(angle) * 3,
+                            size: Math.random() * 20 + 20,
+                            life: 100,
+                            decay: Math.random() * 0.03 + 0.02
+                        };
+                        this.nameParticles.push(nameParticle);
+                    });
+                }
+            }
+            
+            getRandomColor() {
+                const colors = [
+                    '#FF5252', '#FF4081', '#E040FB', '#7C4DFF',
+                    '#536DFE', '#448AFF', '#40C4FF', '#18FFFF',
+                    '#64FFDA', '#69F0AE', '#B2FF59', '#EEFF41',
+                    '#FFFF00', '#FFD740', '#FFAB40', '#FF6E40'
+                ];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            update() {
+                if (!this.exploded) {
+                    this.radius += this.speed;
+                    if (this.radius >= this.maxRadius) {
+                        this.exploded = true;
+                    }
+                }
+                
+                // 更新爆炸粒子
+                this.particles.forEach(particle => particle.update());
+                this.particles = this.particles.filter(particle => particle.isAlive());
+                
+                // 更新名字粒子
+                this.nameParticles.forEach(particle => {
+                    particle.x += particle.speedX;
+                    particle.y += particle.speedY;
+                    particle.life -= particle.decay * 10;
+                    particle.size *= 0.98;
+                });
+                this.nameParticles = this.nameParticles.filter(p => p.life > 0 && p.size > 2);
+            }
+            
+            draw(ctx) {
+                if (!this.exploded) {
+                    // 绘制上升的烟花
+                    ctx.save();
+                    ctx.globalAlpha = 0.8;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+                
+                // 绘制爆炸粒子
+                this.particles.forEach(particle => particle.draw(ctx));
+                
+                // 绘制名字粒子
+                this.nameParticles.forEach(particle => {
+                    ctx.save();
+                    ctx.globalAlpha = particle.life / 100;
+                    ctx.font = `${particle.size}px Arial`;
+                    ctx.fillStyle = particle.color;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(particle.char, particle.x, particle.y);
+                    ctx.restore();
+                });
+                
+                // 在中心绘制完整名字
+                if (this.nameParticles.length > 0) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.9;
+                    ctx.font = 'bold 40px Arial';
+                    ctx.fillStyle = this.color;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(this.name, this.x, this.y);
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                    ctx.restore();
+                }
+            }
+            
+            isAlive() {
+                return !this.exploded || this.particles.length > 0 || this.nameParticles.length > 0;
+            }
+        }
+        
+        // 烟花系统
+        class FireworkSystem {
+            constructor(container) {
+                this.container = container;
+                this.canvas = document.createElement('canvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.fireworks = [];
+                this.container.appendChild(this.canvas);
+                this.resizeCanvas();
+                this.animationId = null;
+                this.isAnimating = false;
+                
+                window.addEventListener('resize', () => this.resizeCanvas());
+            }
+            
+            resizeCanvas() {
+                this.canvas.width = this.container.clientWidth;
+                this.canvas.height = this.container.clientHeight;
+            }
+            
+            launchFirework(name) {
+                const x = Math.random() * this.canvas.width;
+                const y = Math.random() * this.canvas.height;
+                const colors = [
+                    '#FF5252', '#FF4081', '#E040FB', '#7C4DFF',
+                    '#536DFE', '#448AFF', '#40C4FF', '#18FFFF',
+                    '#64FFDA', '#69F0AE', '#B2FF59', '#EEFF41',
+                    '#FFFF00', '#FFD740', '#FFAB40', '#FF6E40'
+                ];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                this.fireworks.push(new Firework(x, y, color, name));
+                
+                if (!this.isAnimating) {
+                    this.animate();
+                }
+            }
+            
+            animate() {
+                this.isAnimating = true;
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // 更新和绘制所有烟花
+                this.fireworks.forEach(firework => {
+                    firework.update();
+                    firework.draw(this.ctx);
+                });
+                
+                // 移除已经消失的烟花
+                this.fireworks = this.fireworks.filter(firework => firework.isAlive());
+                
+                if (this.fireworks.length > 0) {
+                    this.animationId = requestAnimationFrame(() => this.animate());
+                } else {
+                    this.isAnimating = false;
+                }
+            }
+            
+            clear() {
+                if (this.animationId) {
+                    cancelAnimationFrame(this.animationId);
+                }
+                this.fireworks = [];
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.isAnimating = false;
+            }
+        }
+        
+        // 初始化烟花系统
+        const fireworkSystem = new FireworkSystem(fireworkContainer);
+        
+        // 显示道德经句子
+        function displayQuotes() {
+            quoteDisplay.innerHTML = '';
+            
+            // 随机选择5-9句
+            const numQuotes = Math.floor(Math.random() * 5) + 5;
+            const shuffledQuotes = [...daoQuotes].sort(() => Math.random() - 0.5);
+            const selectedQuotes = shuffledQuotes.slice(0, numQuotes);
+            
+            selectedQuotes.forEach((quote, index) => {
+                const quoteElement = document.createElement('div');
+                quoteElement.className = 'quote';
+                quoteElement.style.animationDelay = `${index * 0.2}s`;
+                
+                quoteElement.innerHTML = `
+                    <p class="quote-text">${quote.text}</p>
+                    <p class="quote-chapter">——《道德经》${quote.chapter}</p>
+                `;
+                
+                quoteDisplay.appendChild(quoteElement);
+            });
+            
+            // 所有句子显示完毕后，显示输入区域
+            setTimeout(() => {
+                inputSection.classList.add('show');
+                nameInput.focus();
+            }, numQuotes * 200 + 1000);
+        }
+        
+        // 初始化页面
+        function initPage() {
+            displayQuotes();
+            fireworkSystem.clear();
+            nameDisplay.textContent = '';
+            inputSection.classList.remove('show');
+            nameInput.value = '';
+        }
+        
+        // 生成烟花效果
+        function createFireworks() {
+            const name = nameInput.value.trim() || "匿名";
+            
+            // 在屏幕中央显示名字
+            nameDisplay.textContent = name;
+            nameDisplay.style.display = 'block';
+            
+            // 生成多个烟花
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    fireworkSystem.launchFirework(name);
+                }, i * 200);
+            }
+            
+            // 5秒后淡出名字
+            setTimeout(() => {
+                nameDisplay.style.transition = 'opacity 2s';
+                nameDisplay.style.opacity = '0';
+                setTimeout(() => {
+                    nameDisplay.style.display = 'none';
+                    nameDisplay.style.opacity = '1';
+                }, 2000);
+            }, 5000);
+        }
+        
+        // 事件监听
+        fireworkBtn.addEventListener('click', createFireworks);
+        
+        nameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                createFireworks();
+            }
+        });
+        
+        resetBtn.addEventListener('click', initPage);
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', initPage);
+        
+        // 添加背景星光效果
+        function createStars() {
+            const starsCount = 150;
+            const starsContainer = document.createElement('div');
+            starsContainer.style.position = 'fixed';
+            starsContainer.style.top = '0';
+            starsContainer.style.left = '0';
+            starsContainer.style.width = '100%';
+            starsContainer.style.height = '100%';
+            starsContainer.style.pointerEvents = 'none';
+            starsContainer.style.zIndex = '0';
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.backgroundColor = '#fff';
+                star.style.borderRadius = '50%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.opacity = Math.random() * 0.7 + 0.3;
+                star.style.boxShadow = '0 0 10px 1px #fff';
+                
+                // 添加闪烁动画
+                const duration = Math.random() * 5 + 3;
+                star.style.animation = `twinkle ${duration}s infinite alternate`;
+                
+                starsContainer.appendChild(star);
+            }
+            
+            document.body.appendChild(starsContainer);
+            
+            // 添加闪烁动画关键帧
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes twinkle {
+                    0%, 100% { opacity: 0.3; }
+                    50% { opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // 创建星空背景
+        createStars();
+    </script>
+</body>
+</html>
